@@ -300,9 +300,9 @@ export default function OficinasPage() {
             >
               {/* Imagem/Placeholder */}
               <div className="relative h-48 bg-gradient-to-br from-blue-100 to-blue-200 overflow-hidden">
-                {workshop.logo_url ? (
+                {(workshop.cover_url || workshop.logo_url) ? (
                   <Image
-                    src={workshop.logo_url}
+                    src={(workshop.cover_url || workshop.logo_url)!}
                     alt={workshop.name}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"

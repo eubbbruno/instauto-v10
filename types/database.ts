@@ -41,6 +41,8 @@ export interface Workshop {
   rating?: number;
   reviews_count?: number;
   logo_url?: string;
+  cover_url?: string | null;
+  google_maps_url?: string | null;
   created_at: string;
   updated_at?: string;
 }

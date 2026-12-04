@@ -129,9 +129,9 @@ export default function WorkshopDetailsPage() {
             <div className="flex items-start gap-4 mb-4">
               {/* Logo */}
               <div className="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl flex items-center justify-center flex-shrink-0">
-                {workshop.logo_url ? (
+                {(workshop.cover_url || workshop.logo_url) ? (
                   <Image
-                    src={workshop.logo_url}
+                    src={(workshop.cover_url || workshop.logo_url)!}
                     alt={workshop.name}
                     width={80}
                     height={80}

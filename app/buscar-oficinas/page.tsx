@@ -258,9 +258,9 @@ export default function BuscarOficinasPage() {
                 >
                   {/* Imagem */}
                   <div className="relative h-40 bg-gradient-to-br from-blue-50 to-blue-100 overflow-hidden flex-shrink-0">
-                    {workshop.logo_url ? (
+                    {(workshop.cover_url || workshop.logo_url) ? (
                       <Image
-                        src={workshop.logo_url}
+                        src={(workshop.cover_url || workshop.logo_url)!}
                         alt={workshop.name}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
