@@ -70,16 +70,12 @@ export default function WorkshopDetailsPage() {
       // Buscar avaliações
       const { data: reviewsData } = await supabase
         .from("reviews")
-        .select(`
-          *,
-          motorist:motorists(profile_id),
-          profile:profiles(name, email)
-        `)
+        .select("*")
         .eq("workshop_id", params.id)
         .order("created_at", { ascending: false })
         .limit(10);
 
-      setReviews(reviewsData || []);
+      setReviews((reviewsData || []).map((r: any) => ({ ...r, profile: { name: r.motorist_name, email: r.motorist_email } })));
     } catch (error) {
       console.error("Erro ao carregar detalhes:", error);
     } finally {

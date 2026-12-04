@@ -69,11 +69,7 @@ export default function AvaliacoesPage() {
       // Buscar avaliações com dados do motorista
       const { data, error } = await supabase
         .from("reviews")
-        .select(`
-          *,
-          motorist:motorists(profile_id),
-          profile:profiles(name, email)
-        `)
+        .select("*")
         .eq("workshop_id", workshopData.id)
         .order("created_at", { ascending: false });
 
@@ -81,7 +77,7 @@ export default function AvaliacoesPage() {
 
       if (error) throw error;
 
-      setReviews(data || []);
+      setReviews((data || []).map((r: any) => ({ ...r, profile: { name: r.motorist_name, email: r.motorist_email } })));
     } catch (error: any) {
       console.error("❌ [Avaliações] Erro:", error);
       toast({

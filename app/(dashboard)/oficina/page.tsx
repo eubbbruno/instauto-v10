@@ -218,11 +218,7 @@ export default function OficinaDashboard() {
     try {
       const { data } = await supabase
         .from("reviews")
-        .select(`
-          *,
-          motorist:motorists(profile_id),
-          profile:profiles(name, email)
-        `)
+        .select("*")
         .eq("workshop_id", workshop.id)
         .order("created_at", { ascending: false })
         .limit(3);
@@ -350,8 +346,7 @@ export default function OficinaDashboard() {
       const { data: lowStock } = await supabase
         .from("inventory")
         .select("id, name, quantity, min_quantity")
-        .eq("workshop_id", workshop.id)
-        .lte("quantity", supabase.rpc("get_min_quantity"));
+        .eq("workshop_id", workshop.id);
 
       const lowStockCount = lowStock?.filter(item => item.quantity <= item.min_quantity).length || 0;
 
