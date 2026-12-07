@@ -37,13 +37,13 @@ const COPY: Record<UserType, {
   oficina: {
     eyebrow: "Cadastro de oficina",
     title: <>Sua oficina no mapa<br /><span className="text-brand-yellow">de novos clientes.</span></>,
-    subtitle: "Sistema completo de gestão + visibilidade para novos clientes. Comece com 14 dias de PRO grátis, sem cartão.",
+    subtitle: "Apareça para motoristas da sua cidade e receba pedidos de orçamento. Cadastro grátis para sempre, sem mensalidade.",
     nameLabel: "Nome da Oficina",
     namePlaceholder: "Auto Center Silva",
     features: [
-      { title: "14 dias de PRO grátis", sub: "Recursos completos, sem cartão" },
-      { title: "Gestão Completa", sub: "Clientes, OS, estoque e financeiro" },
-      { title: "Novos Clientes", sub: "Apareça para quem busca oficina" },
+      { title: "Grátis para sempre", sub: "Sem mensalidade e sem cartão" },
+      { title: "Novos clientes", sub: "Perfil com foto, avaliações e pedidos de orçamento" },
+      { title: "Bônus: 14 dias do sistema PRO", sub: "Gestão de OS, estoque e financeiro de brinde" },
     ],
   },
 };
@@ -326,17 +326,17 @@ export default function SignupForm({ userType }: { userType: UserType }) {
                   </div>
 
                   <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 text-center mb-2">
-                    {userType === "oficina" ? "Comece grátis por 14 dias" : "Criar conta"}
+                    {userType === "oficina" ? "Cadastre sua oficina grátis" : "Criar conta"}
                   </h1>
                   <p className="text-sm sm:text-base text-gray-500 text-center mb-4">
                     {userType === "oficina"
-                      ? "Sistema completo para sua oficina — sem cartão de crédito."
+                      ? "Grátis para sempre. Apareça para motoristas da sua cidade."
                       : "Comece a usar o Instauto agora"}
                   </p>
 
                   {userType === "oficina" && (
                     <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 mb-6 text-xs sm:text-sm text-gray-600">
-                      {["14 dias de PRO grátis", "Sem cartão", "Cancele quando quiser"].map((t) => (
+                      {["Grátis para sempre", "Sem mensalidade", "Sem cartão"].map((t) => (
                         <span key={t} className="inline-flex items-center gap-1.5">
                           <CheckCircle className="w-3.5 h-3.5 text-green-500" /> {t}
                         </span>
@@ -529,14 +529,14 @@ export default function SignupForm({ userType }: { userType: UserType }) {
             {userType === "oficina" && !showEmailConfirmation && (
               <div className="lg:hidden mt-8">
                 <p className="text-center text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
-                  Tudo isso no seu teste grátis
+                  O que sua oficina ganha
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    { icon: Wrench, t: "Gestão completa", d: "Clientes, OS, estoque, financeiro e agenda" },
-                    { icon: Sparkles, t: "Diagnóstico com IA", d: "Descreva o sintoma e a IA sugere as causas" },
-                    { icon: MessageCircle, t: "WhatsApp integrado", d: "Atenda clientes, com IA opcional" },
                     { icon: Users, t: "Novos clientes", d: "Apareça para motoristas da sua região" },
+                    { icon: MessageCircle, t: "Pedidos de orçamento", d: "Motoristas pedem orçamento direto pra você" },
+                    { icon: CheckCircle, t: "Grátis para sempre", d: "Perfil público sem mensalidade" },
+                    { icon: Sparkles, t: "Bônus: 14 dias PRO", d: "Sistema de gestão e IA de brinde" },
                   ].map((f) => (
                     <div key={f.t} className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm">
                       <div className="w-9 h-9 rounded-lg bg-brand-yellow/15 flex items-center justify-center mb-2">

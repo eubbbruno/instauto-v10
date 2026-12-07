@@ -2,7 +2,7 @@ import SignupForm from "@/components/auth/SignupForm";
 
 export const metadata = {
   title: "Cadastre sua oficina",
-  description: "Sistema completo de gestão + visibilidade para novos clientes. Comece com 14 dias de PRO grátis, sem cartão.",
+  description: "Cadastre sua oficina grátis para sempre e apareça para motoristas da sua cidade. Bônus: 14 dias do sistema de gestão PRO.",
 };
 
 export default function CadastroOficinaPage() {

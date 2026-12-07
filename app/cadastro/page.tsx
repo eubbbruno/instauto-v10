@@ -57,11 +57,11 @@ export default function CadastroChooserPage() {
               </div>
               <h2 className="text-xl font-bold mb-2">Sou Oficina</h2>
               <p className="text-white/50 text-sm mb-4 leading-relaxed">
-                Sistema completo de gestão e visibilidade para novos clientes.
+                Apareça para motoristas da sua cidade e receba pedidos de orçamento.
               </p>
               <div className="flex items-center justify-between">
                 <span className="inline-block bg-brand-yellow/15 text-brand-yellow px-3 py-1 rounded-full text-xs font-bold">
-                  14 dias grátis
+                  Grátis para sempre
                 </span>
                 <ArrowRight className="w-5 h-5 text-white/30 group-hover:text-brand-yellow group-hover:translate-x-1 transition-all" />
               </div>
