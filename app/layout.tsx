@@ -47,11 +47,11 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: "https://www.instauto.com.br",
     siteName: "Instauto",
-    title: "Instauto - Encontre a Melhor Oficina Mecânica",
-    description: "Encontre oficinas mecânicas de confiança. Compare orçamentos e agende serviços.",
+    title: "Instauto - Encontre a oficina certa perto de você",
+    description: "Oficinas mecânicas de confiança, avaliações reais e orçamentos grátis.",
     images: [
       {
-        url: "/api/og",
+        url: "/og-geral.jpg",
         width: 1200,
         height: 630,
         alt: "Instauto - Oficinas Mecânicas",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Instauto - Encontre a Melhor Oficina Mecânica",
     description: "Encontre oficinas mecânicas de confiança. Compare orçamentos e agende serviços.",
-    images: ["/api/og"],
+    images: ["/og-geral.jpg"],
   },
   icons: {
     icon: [
