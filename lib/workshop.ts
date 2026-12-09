@@ -24,5 +24,14 @@ export async function resolveWorkshop(
     return null;
   }
 
-  return (data?.workshops as Workshop) ?? null;
+  if (data?.workshops) return data.workshops as Workshop;
+
+  // Fallback: dono sem vínculo em workshop_members (não deveria ocorrer — há trigger no banco)
+  const { data: owned } = await supabase
+    .from("workshops")
+    .select("*")
+    .eq("profile_id", profileId)
+    .limit(1)
+    .maybeSingle();
+  return (owned as Workshop) ?? null;
 }

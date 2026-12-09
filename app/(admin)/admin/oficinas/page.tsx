@@ -28,8 +28,11 @@ interface Workshop {
   name: string;
   email: string;
   phone: string | null;
-  city: string;
-  state: string;
+  city: string | null;
+  state: string | null;
+  cover_url?: string | null;
+  logo_url?: string | null;
+  specialties?: string[] | null;
   address: string | null;
   plan_type: string;
   is_public: boolean;
@@ -98,7 +101,7 @@ export default function AdminOficinasPage() {
       filtered = filtered.filter(w => 
         w.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         w.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        w.city.toLowerCase().includes(searchTerm.toLowerCase())
+        (w.city || "").toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
@@ -272,11 +275,23 @@ export default function AdminOficinasPage() {
               {filteredWorkshops.map((workshop) => (
                 <tr key={workshop.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-6 py-4">
-                    <div>
-                      <p className="font-semibold text-gray-900">{workshop.name}</p>
-                      <p className="text-sm text-gray-500">
-                        {new Date(workshop.created_at).toLocaleDateString("pt-BR")}
-                      </p>
+                    <div className="flex items-center gap-3">
+                      {workshop.cover_url || workshop.logo_url ? (
+                        <a href={(workshop.cover_url || workshop.logo_url)!} target="_blank" rel="noreferrer" title="Ver foto">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={(workshop.cover_url || workshop.logo_url)!} alt="" className="w-12 h-12 rounded-lg object-cover border border-gray-200" />
+                        </a>
+                      ) : (
+                        <div className="w-12 h-12 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-[10px] font-bold text-red-500 text-center leading-tight">SEM<br />FOTO</div>
+                      )}
+                      <div>
+                        <p className="font-semibold text-gray-900">{workshop.name}</p>
+                        <p className="text-sm text-gray-500">
+                          {new Date(workshop.created_at).toLocaleDateString("pt-BR")}
+                          {" · "}
+                          {workshop.specialties?.length ? `${workshop.specialties.length} especialidade(s)` : <span className="text-amber-600">perfil incompleto</span>}
+                        </p>
+                      </div>
                     </div>
                   </td>
                   <td className="px-6 py-4">
@@ -296,7 +311,7 @@ export default function AdminOficinasPage() {
                   <td className="px-6 py-4">
                     <p className="text-sm text-gray-700 flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-gray-400" />
-                      {workshop.city}, {workshop.state}
+                      {workshop.city && workshop.state ? `${workshop.city}, ${workshop.state}` : <span className="text-red-500 font-medium">Sem cidade</span>}
                     </p>
                   </td>
                   <td className="px-6 py-4">
