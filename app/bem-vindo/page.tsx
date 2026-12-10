@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
+import { createClient } from "@/lib/supabase";
+import { trackSignup } from "@/lib/analytics";
 
 function BemVindoContent() {
   const router = useRouter();
@@ -15,6 +17,24 @@ function BemVindoContent() {
   const next = ["/oficina", "/motorista", "/admin"].includes(rawNext) ? rawNext : "/motorista";
 
   const [seconds, setSeconds] = useState(5);
+
+  // Conta nova via Google/Facebook: dispara a conversão (Pixel + CAPI) uma única vez
+  useEffect(() => {
+    const novo = searchParams.get("novo");
+    if (novo !== "oficina" && novo !== "motorista") return;
+    (async () => {
+      try {
+        const { data } = await createClient().auth.getUser();
+        const u = data.user;
+        if (!u) return;
+        const key = `instauto_signup_tracked_${u.id}`;
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, "1");
+        trackSignup(novo, u.email || undefined);
+      } catch {}
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {

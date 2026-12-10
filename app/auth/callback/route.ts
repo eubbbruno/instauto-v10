@@ -1,3 +1,4 @@
+import { ATTR_COOKIE, parseAttribution } from "@/lib/attribution";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -73,6 +74,8 @@ export async function GET(request: Request) {
       });
       
       // Determinar tipo do usuário (múltiplas fontes com prioridade)
+      // Cadastro via Google/Facebook: o SignupForm não roda, então a conversão é disparada no /bem-vindo
+      const isOAuth = (session.user.app_metadata?.provider || "email") !== "email";
       const userTypeCookie = cookieStore.get("instauto_user_type");
       const userTypeFromMetadata = session.user.user_metadata?.user_type;
       
@@ -190,6 +193,7 @@ export async function GET(request: Request) {
             trial_ends_at: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
             is_public: true,
             accepts_quotes: true,
+            signup_attribution: parseAttribution(cookieStore.get(ATTR_COOKIE)?.value),
           };
           console.log("📋 [Callback] Dados do workshop:", JSON.stringify(workshopData, null, 2));
           
@@ -213,7 +217,7 @@ export async function GET(request: Request) {
         console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         console.log("🔀 [Callback] Conta nova confirmada -> /bem-vindo (oficina)");
 
-        const response = NextResponse.redirect(new URL("/bem-vindo?next=/oficina", requestUrl.origin));
+        const response = NextResponse.redirect(new URL(`/bem-vindo?next=/oficina${isOAuth ? "&novo=oficina" : ""}`, requestUrl.origin));
         response.cookies.delete("instauto_user_type");
         return response;
       } else {
@@ -253,7 +257,7 @@ export async function GET(request: Request) {
         console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         console.log("🔀 [Callback] Conta nova confirmada -> /bem-vindo (motorista)");
 
-        const response = NextResponse.redirect(new URL("/bem-vindo?next=/motorista", requestUrl.origin));
+        const response = NextResponse.redirect(new URL(`/bem-vindo?next=/motorista${isOAuth ? "&novo=motorista" : ""}`, requestUrl.origin));
         response.cookies.delete("instauto_user_type");
         return response;
       }

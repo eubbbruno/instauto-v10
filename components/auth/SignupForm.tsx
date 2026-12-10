@@ -10,6 +10,7 @@ import Image from "next/image";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase";
 import { trackSignup, trackStartSignup } from "@/lib/analytics";
+import { readAttribution } from "@/lib/attribution";
 import { FACEBOOK_LOGIN_ENABLED } from "@/lib/config";
 
 type UserType = "motorista" | "oficina";
@@ -162,6 +163,7 @@ export default function SignupForm({ userType }: { userType: UserType }) {
           trial_ends_at: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
           is_public: true,
           accepts_quotes: true,
+          signup_attribution: readAttribution(),
         });
         if (workshopError) throw new Error("Erro ao criar oficina: " + workshopError.message);
 

@@ -33,6 +33,7 @@ interface Workshop {
   cover_url?: string | null;
   logo_url?: string | null;
   specialties?: string[] | null;
+  signup_attribution?: { utm_source?: string; utm_content?: string; ref?: string; referrer?: string } | null;
   address: string | null;
   plan_type: string;
   is_public: boolean;
@@ -290,6 +291,16 @@ export default function AdminOficinasPage() {
                           {new Date(workshop.created_at).toLocaleDateString("pt-BR")}
                           {" · "}
                           {workshop.specialties?.length ? `${workshop.specialties.length} especialidade(s)` : <span className="text-amber-600">perfil incompleto</span>}
+                        </p>
+                        <p className="text-xs text-gray-400">
+                          Origem:{" "}
+                          {workshop.signup_attribution
+                            ? workshop.signup_attribution.utm_source
+                              ? `${workshop.signup_attribution.utm_source}${workshop.signup_attribution.utm_content ? " · " + workshop.signup_attribution.utm_content : ""}`
+                              : workshop.signup_attribution.ref
+                              ? `indicação (${workshop.signup_attribution.ref})`
+                              : workshop.signup_attribution.referrer || "direto"
+                            : "—"}
                         </p>
                       </div>
                     </div>

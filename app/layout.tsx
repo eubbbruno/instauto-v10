@@ -7,6 +7,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import MetaPixel from "@/components/MetaPixel";
 import CookieConsent from "@/components/legal/CookieConsent";
 import WhatsAppSupport from "@/components/WhatsAppSupport";
+import AttributionCapture from "@/components/AttributionCapture";
 
 const syne = Syne({ 
   subsets: ["latin"],
@@ -121,6 +122,7 @@ export default function RootLayout({
           {children}
           <Toaster />
           <CookieConsent />
+          <AttributionCapture />
           <WhatsAppSupport />
         </AuthProvider>
       </body>
