@@ -90,7 +90,8 @@ export async function GET(req: NextRequest) {
 
   let sent = 0;
   const failed: string[] = [];
-  for (const t of targets) {
+  // Lote por execução (limite de tempo da função); o restante vai na próxima
+  for (const t of targets.slice(0, 40)) {
     const { subject, html } = buildEmail(t.w.name || "", t.missing, t.w.profile_reminder_count || 0);
     try {
       const r = await resend.emails.send({
@@ -108,7 +109,9 @@ export async function GET(req: NextRequest) {
       await new Promise((r) => setTimeout(r, 600)); // respeita o rate limit do Resend
     } catch (e: any) {
       failed.push(`${t.w.name}: ${e?.message || e}`);
+      // Erro de chave/conta do Resend: não adianta tentar os demais
+      if (/api key|unauthorized|forbidden|domain/i.test(String(e?.message || e))) break;
     }
   }
-  return NextResponse.json({ sent, failed });
+  return NextResponse.json({ sent, failed, remaining: Math.max(0, targets.length - 40) });
 }

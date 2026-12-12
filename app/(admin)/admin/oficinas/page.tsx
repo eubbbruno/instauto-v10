@@ -130,8 +130,8 @@ export default function AdminOficinasPage() {
       if (!window.confirm(`Enviar e-mail "complete seu perfil" para ${dry.count} oficina(s) com perfil incompleto?`)) return;
       const res = await fetch("/api/cron/completar-perfil").then((r) => r.json());
       if (res.error) throw new Error(res.error);
-      toast.success(`${res.sent} e-mail(s) enviado(s)${res.failed?.length ? `, ${res.failed.length} falha(s)` : ""}`);
-      if (res.failed?.length) console.warn("Falhas:", res.failed);
+      if (res.sent > 0) toast.success(`${res.sent} e-mail(s) enviado(s)${res.remaining ? ` — faltam ${res.remaining}, clique de novo` : ""}`);
+      if (res.failed?.length) toast.error(`Falha no envio: ${res.failed[0]}`, { duration: 15000 });
     } catch (e: any) {
       toast.error("Erro ao enviar lembretes: " + (e?.message || e));
     } finally {
