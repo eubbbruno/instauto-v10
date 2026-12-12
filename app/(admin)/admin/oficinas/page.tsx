@@ -117,6 +117,28 @@ export default function AdminOficinasPage() {
     setFilteredWorkshops(filtered);
   };
 
+  const [reminding, setReminding] = useState(false);
+  const sendProfileReminders = async () => {
+    setReminding(true);
+    try {
+      const dry = await fetch("/api/cron/completar-perfil?dry=1").then((r) => r.json());
+      if (dry.error) throw new Error(dry.error);
+      if (!dry.count) {
+        toast.info("Nenhuma oficina para lembrar agora (incompletas já lembradas há menos de 3 dias ou com 3 lembretes).");
+        return;
+      }
+      if (!window.confirm(`Enviar e-mail "complete seu perfil" para ${dry.count} oficina(s) com perfil incompleto?`)) return;
+      const res = await fetch("/api/cron/completar-perfil").then((r) => r.json());
+      if (res.error) throw new Error(res.error);
+      toast.success(`${res.sent} e-mail(s) enviado(s)${res.failed?.length ? `, ${res.failed.length} falha(s)` : ""}`);
+      if (res.failed?.length) console.warn("Falhas:", res.failed);
+    } catch (e: any) {
+      toast.error("Erro ao enviar lembretes: " + (e?.message || e));
+    } finally {
+      setReminding(false);
+    }
+  };
+
   const handleView = (workshop: Workshop) => {
     setSelectedWorkshop(workshop);
     setViewDialogOpen(true);
@@ -195,6 +217,13 @@ export default function AdminOficinasPage() {
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
           Gerenciar Oficinas
         </h1>
+        <button
+          onClick={sendProfileReminders}
+          disabled={reminding}
+          className="float-right ml-4 px-4 py-2 rounded-xl bg-[#facc15] text-[#0f1d3d] font-bold text-sm hover:brightness-95 disabled:opacity-50"
+        >
+          {reminding ? "Enviando..." : "📧 Lembrar perfis incompletos"}
+        </button>
         <p className="text-gray-600">
           {filteredWorkshops.length} oficina{filteredWorkshops.length !== 1 ? "s" : ""} encontrada{filteredWorkshops.length !== 1 ? "s" : ""}
         </p>

@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/cron/completar-perfil", "schedule": "0 13 * * *" }
+  ]
+}
